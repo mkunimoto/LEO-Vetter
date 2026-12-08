@@ -8,7 +8,7 @@ from leo_vetter.utils import phasefold
 class Model:
     def residual(self, params, t, y, dy):
         _model = self.model(params, t)
-        resid = np.sqrt((y - _model) ** 2 / dy**2)
+        resid = (y - _model) / dy
         return resid
 
 
